@@ -81,7 +81,7 @@ const steps = [
     number: "01",
     icon: Users,
     title: "Create your account",
-    description: "Sign up with your details to get started on Githogoro Connect.",
+    description: "Sign up with your details to get started on Githogoro.",
   },
   {
     number: "02",
@@ -195,7 +195,7 @@ export default function LandingPage() {
           <div className="max-w-3xl">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-50 backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_0_4px_rgba(251,191,36,0.15)]" />
-              Githogoro Connect · Our digital community
+              Githogoro · Our digital community
             </div>
             <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-6xl lg:text-7xl">
               One village.
@@ -281,7 +281,7 @@ export default function LandingPage() {
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-400">Our village. Our pride. Our future.</p>
             <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-zinc-900 sm:text-5xl dark:text-white">More than a place. <span className="text-emerald-800 dark:text-emerald-400">A community.</span></h2>
-            <p className="mt-6 text-base leading-8 text-zinc-600 dark:text-zinc-300">Githogoro Connect is a digital meeting point for the people, businesses and everyday life of Githogoro. It is designed to make it easier to find useful local information, discover opportunities and stay connected with the people around us.</p>
+            <p className="mt-6 text-base leading-8 text-zinc-600 dark:text-zinc-300">Githogoro is a digital meeting point for the people, businesses and everyday life of Githogoro. It is designed to make it easier to find useful local information, discover opportunities and stay connected with the people around us.</p>
             <p className="mt-4 text-base leading-8 text-zinc-600 dark:text-zinc-300">Whether you live here today or carry a connection to Githogoro from somewhere else, you can be part of a community that shares knowledge, supports local enterprise and looks out for one another.</p>
             <Link href="/signup" className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-emerald-800 px-6 text-sm font-bold text-white shadow-lg shadow-emerald-950/10 transition-all hover:-translate-y-0.5 hover:bg-emerald-900">Be part of it <ArrowRight className="h-4 w-4" /></Link>
           </div>
@@ -330,7 +330,7 @@ export default function LandingPage() {
           <div className="relative mx-auto max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-50"><Zap className="h-4 w-4 text-amber-400" /> The community starts with you</span>
             <h2 className="mt-6 text-3xl font-bold tracking-tight sm:text-5xl">Your people. Your place. Your community.</h2>
-            <p className="mt-5 text-base leading-7 text-emerald-50/85 sm:text-lg">Join Githogoro Connect and help build a more informed, supportive and connected neighbourhood.</p>
+            <p className="mt-5 text-base leading-7 text-emerald-50/85 sm:text-lg">Join Githogoro and help build a more informed, supportive and connected neighbourhood.</p>
             <Link href="/signup" className="mt-8 inline-flex h-14 items-center justify-center gap-3 rounded-2xl bg-amber-500 px-8 text-base font-bold text-[#17251D] shadow-xl transition-all hover:-translate-y-1 hover:bg-amber-400">Create your account <ArrowRight className="h-5 w-5" /></Link>
             <p className="mt-4 text-xs text-emerald-100/65">Already a member? <Link href="/login" className="font-semibold text-white underline decoration-amber-400 underline-offset-4">Sign in here</Link>.</p>
           </div>

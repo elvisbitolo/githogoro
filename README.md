@@ -1,4 +1,4 @@
-# Githogoro Connect
+# Githogoro
 
 The #1 community super-app for **Githogoro, Nairobi** — connecting residents with their neighbors, local jobs, businesses, and everything happening around Karura ward (near Runda and the Northern Bypass).
 
@@ -6,7 +6,7 @@ The #1 community super-app for **Githogoro, Nairobi** — connecting residents w
 
 ## About
 
-Githogoro Connect is an all-in-one neighborhood platform built for the Githogoro community in Westlands, Nairobi, Kenya. It brings social networking, commerce, governance, health, safety, and community finance into a single mobile-first PWA.
+Githogoro is an all-in-one neighborhood platform built for the Githogoro community in Westlands, Nairobi, Kenya. It brings social networking, commerce, governance, health, safety, and community finance into a single mobile-first PWA.
 
 ## Features
 

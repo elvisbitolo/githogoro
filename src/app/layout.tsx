@@ -135,7 +135,6 @@ export default function RootLayout({
         "@type": "WebSite",
         "@id": "https://githogoro.vercel.app/#website",
         name: "Githogoro",
-        alternateName: ["Githogoro Connect", "Githogoro Community App"],
         url: "https://githogoro.vercel.app",
         description:
           "Githogoro community app for Githogoro, Nairobi. Chat with neighbors, find local jobs, discover businesses, and stay connected.",
