@@ -11,8 +11,6 @@ import {
   ChevronRight,
   Compass,
   Globe2,
-  Github,
-  Linkedin,
   HeartHandshake,
   MapPin,
   MessageCircle,
@@ -374,8 +372,8 @@ export default function LandingPage() {
                 </a>
                 <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Web Developer · Nairobi, Kenya</p>
                 <div className="mt-3 flex items-center gap-3">
-                  <a href="https://github.com/elvisbitolo" target="_blank" rel="noopener noreferrer" aria-label="Elvis Bitolo on GitHub" className="text-zinc-500 transition-colors hover:text-emerald-700 dark:text-zinc-400 dark:hover:text-emerald-300"><Github className="h-4 w-4" /></a>
-                  <a href="https://linkedin.com/in/elvis-bitolo/" target="_blank" rel="noopener noreferrer" aria-label="Elvis Bitolo on LinkedIn" className="text-zinc-500 transition-colors hover:text-emerald-700 dark:text-zinc-400 dark:hover:text-emerald-300"><Linkedin className="h-4 w-4" /></a>
+                  <a href="https://github.com/elvisbitolo" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-zinc-500 underline-offset-4 transition-colors hover:text-emerald-700 hover:underline dark:text-zinc-400 dark:hover:text-emerald-300">GitHub</a>
+                  <a href="https://linkedin.com/in/elvis-bitolo/" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-zinc-500 underline-offset-4 transition-colors hover:text-emerald-700 hover:underline dark:text-zinc-400 dark:hover:text-emerald-300">LinkedIn</a>
                 </div>
               </div>
             </div>
