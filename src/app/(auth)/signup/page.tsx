@@ -276,7 +276,7 @@ export default function SignupPage() {
 
       <div className="my-6 flex items-center gap-3">
         <span className="h-px flex-1 bg-zinc-200 dark:bg-white/10" />
-        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-300">
           {t.auth.orDivider}
         </span>
         <span className="h-px flex-1 bg-zinc-200 dark:bg-white/10" />
@@ -297,7 +297,7 @@ export default function SignupPage() {
             />
           </div>
           {hasFieldError("name") && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+            <p className="mt-1 flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
               <AlertCircle className="h-3 w-3" /> {fieldErrors.name}
             </p>
           )}
@@ -322,9 +322,9 @@ export default function SignupPage() {
               <CheckCircle2 className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-emerald-500" />
             )}
           </div>
-          <p className="text-[11px] text-zinc-400">e.g. 0712345678 (10 digits)</p>
+          <p className="text-[11px] text-zinc-500 dark:text-zinc-300">e.g. 0712345678 (10 digits)</p>
           {hasFieldError("phone") && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+            <p className="mt-1 flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
               <AlertCircle className="h-3 w-3" /> {fieldErrors.phone}
             </p>
           )}
@@ -366,16 +366,16 @@ export default function SignupPage() {
                 ))}
               </div>
               <p className={`text-[11px] ${
-                passwordStrength.label === "strong" ? "text-emerald-600" :
-                passwordStrength.label === "good" ? "text-amber-600" :
-                "text-zinc-500"
+                passwordStrength.label === "strong" ? "text-emerald-600 dark:text-emerald-400" :
+                passwordStrength.label === "good" ? "text-amber-600 dark:text-amber-300" :
+                "text-zinc-500 dark:text-zinc-300"
               }`}>
                 {strengthLabelMap[passwordStrength.label]}
               </p>
             </div>
           )}
           {hasFieldError("password") && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+            <p className="mt-1 flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
               <AlertCircle className="h-3 w-3" /> {fieldErrors.password}
             </p>
           )}
@@ -399,7 +399,7 @@ export default function SignupPage() {
             )}
           </div>
           {hasFieldError("confirmPassword") && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+            <p className="mt-1 flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
               <AlertCircle className="h-3 w-3" /> {fieldErrors.confirmPassword}
             </p>
           )}
@@ -415,16 +415,16 @@ export default function SignupPage() {
               className="h-11 w-full rounded-xl border border-zinc-200 bg-white pl-10 pr-3 text-sm text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100"
               required
             >
-              <option value="">{t.auth.selectZone}</option>
+              <option value="" className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">{t.auth.selectZone}</option>
               {ZONES.map((z) => (
-                <option key={z} value={z}>{z}</option>
+                <option key={z} value={z} className="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">{z}</option>
               ))}
             </select>
           </div>
         </div>
 
         {error && (
-          <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -435,7 +435,7 @@ export default function SignupPage() {
           <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
 
-        <p className="text-center text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-center text-sm text-zinc-500 dark:text-zinc-300">
           {t.auth.alreadyMember}{" "}
           <Link href="/login" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
             {t.auth.loginLink}
@@ -443,7 +443,7 @@ export default function SignupPage() {
         </p>
       </form>
 
-      <p className="mt-7 text-center text-xs leading-5 text-zinc-400">
+      <p className="mt-7 text-center text-xs leading-5 text-zinc-500 dark:text-zinc-300">
         By continuing, you agree to our{" "}
         <Link href="/terms" className="underline hover:text-emerald-700 dark:hover:text-emerald-400">
           Terms of Service

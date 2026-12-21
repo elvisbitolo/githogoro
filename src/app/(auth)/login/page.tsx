@@ -168,7 +168,7 @@ export default function LoginPage() {
 
       <div className="my-6 flex items-center gap-3">
         <span className="h-px flex-1 bg-zinc-200 dark:bg-white/10" />
-        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-300">
           {t.auth.orDivider}
         </span>
         <span className="h-px flex-1 bg-zinc-200 dark:bg-white/10" />
@@ -192,11 +192,11 @@ export default function LoginPage() {
             />
           </div>
           {phoneError ? (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+            <p className="mt-1 flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
               <AlertCircle className="h-3 w-3" /> {phoneError}
             </p>
           ) : (
-            <p className="text-[11px] text-zinc-400">e.g. 0712345678 (10 digits)</p>
+            <p className="text-[11px] text-zinc-500 dark:text-zinc-300">e.g. 0712345678 (10 digits)</p>
           )}
         </div>
 
@@ -223,7 +223,7 @@ export default function LoginPage() {
         </div>
 
         {error && (
-          <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -234,7 +234,7 @@ export default function LoginPage() {
           <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
 
-        <p className="text-center text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-center text-sm text-zinc-500 dark:text-zinc-300">
           {t.auth.noAccount}{" "}
           <Link href="/signup" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
             {t.auth.signUpLink}
@@ -242,7 +242,7 @@ export default function LoginPage() {
         </p>
       </form>
 
-      <p className="mt-7 text-center text-xs leading-5 text-zinc-400">
+      <p className="mt-7 text-center text-xs leading-5 text-zinc-500 dark:text-zinc-300">
         By continuing, you agree to our{" "}
         <Link href="/terms" className="underline hover:text-emerald-700 dark:hover:text-emerald-400">
           Terms of Service
