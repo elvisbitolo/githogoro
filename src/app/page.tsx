@@ -11,6 +11,8 @@ import {
   ChevronRight,
   Compass,
   Globe2,
+  Github,
+  Linkedin,
   HeartHandshake,
   MapPin,
   MessageCircle,
@@ -339,7 +341,7 @@ export default function LandingPage() {
 
       <footer className="border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div>
               <Link href="/" className="inline-flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-800 text-white"><MessageSquare className="h-5 w-5" /></span>
@@ -362,6 +364,20 @@ export default function LandingPage() {
                 <li><Link href="/terms" className="text-sm text-zinc-500 hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300">Terms of service</Link></li>
                 <li><Link href="/data-deletion" className="text-sm text-zinc-500 hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300">Data deletion</Link></li>
               </ul>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold">The Developer</h3>
+              <div className="mt-4">
+                <p className="text-sm font-semibold text-zinc-900 dark:text-white">Designed &amp; Developed by</p>
+                <a href="https://elvis-bitolo.vercel.app/" rel="author" target="_blank" className="mt-1 inline-flex items-center gap-1 text-base font-bold text-emerald-800 transition-colors hover:text-emerald-600 dark:text-emerald-300 dark:hover:text-emerald-200">
+                  Elvis Bitolo <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Web Developer · Nairobi, Kenya</p>
+                <div className="mt-3 flex items-center gap-3">
+                  <a href="https://github.com/elvisbitolo" target="_blank" rel="noopener noreferrer" aria-label="Elvis Bitolo on GitHub" className="text-zinc-500 transition-colors hover:text-emerald-700 dark:text-zinc-400 dark:hover:text-emerald-300"><Github className="h-4 w-4" /></a>
+                  <a href="https://linkedin.com/in/elvis-bitolo/" target="_blank" rel="noopener noreferrer" aria-label="Elvis Bitolo on LinkedIn" className="text-zinc-500 transition-colors hover:text-emerald-700 dark:text-zinc-400 dark:hover:text-emerald-300"><Linkedin className="h-4 w-4" /></a>
+                </div>
+              </div>
             </div>
           </div>
           <div className="mt-10 flex flex-col gap-3 border-t border-zinc-100 pt-6 text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:text-zinc-500">
