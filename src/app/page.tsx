@@ -3,14 +3,26 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { MessageSquare, Briefcase, MapPin, Store, Video, Calendar, Shield, ChevronRight, UserPlus, MessageCircle, HeartHandshake, CheckCircle, Star, HelpCircle, Zap, ShieldCheck, Globe2 } from "lucide-react"
+import {
+  ArrowRight,
+  BriefcaseBusiness,
+  CalendarDays,
+  CheckCircle2,
+  ChevronRight,
+  Compass,
+  Globe2,
+  HeartHandshake,
+  MapPin,
+  MessageCircle,
+  MessageSquare,
+  ShieldCheck,
+  Store,
+  Users,
+  Zap,
+} from "lucide-react"
 import { LanguageToggle } from "@/components/LanguageToggle"
 import { DarkModeToggle } from "@/components/dark-mode-toggle"
 import { useTranslations } from "@/lib/i18n/context"
-
-const icons = { MessageSquare, Briefcase, MapPin, Store, Video, Calendar, Shield }
-const stepIcons = { UserPlus, MessageCircle, HeartHandshake }
-const FOOTER_YEAR = new Date().getFullYear()
 
 interface Stats {
   residents: number
@@ -19,230 +31,291 @@ interface Stats {
   activeUsers: number
 }
 
+const features = [
+  {
+    icon: MessageCircle,
+    title: "Community conversations",
+    description: "Connect with neighbours, share useful information and take part in conversations that matter locally.",
+    href: "/news",
+    link: "See community updates",
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "Local opportunities",
+    description: "Discover job openings, share opportunities and help talent find its next step close to home.",
+    href: "/jobs",
+    link: "Explore jobs",
+  },
+  {
+    icon: Store,
+    title: "Businesses around you",
+    description: "Find local services, discover neighbourhood businesses and support people building in Githogoro.",
+    href: "/businesses",
+    link: "Discover businesses",
+  },
+  {
+    icon: Compass,
+    title: "Buy, sell and exchange",
+    description: "Explore the community marketplace and find useful goods and services from people nearby.",
+    href: "/marketplace",
+    link: "Visit marketplace",
+  },
+  {
+    icon: CalendarDays,
+    title: "Events and activities",
+    description: "Keep up with upcoming activities and find more ways to participate in community life.",
+    href: "/events",
+    link: "View events",
+  },
+  {
+    icon: ShieldCheck,
+    title: "A more connected community",
+    description: "A shared digital space designed to make local information and community participation easier.",
+    href: "/signup",
+    link: "Become a member",
+  },
+]
+
+const steps = [
+  {
+    number: "01",
+    icon: Users,
+    title: "Create your account",
+    description: "Sign up with your details to get started on Githogoro Connect.",
+  },
+  {
+    number: "02",
+    icon: MessageSquare,
+    title: "Find your place",
+    description: "Explore community updates, local services, jobs and marketplace listings.",
+  },
+  {
+    number: "03",
+    icon: HeartHandshake,
+    title: "Stay connected",
+    description: "Take part, share useful information and help the community grow.",
+  },
+]
+
+const quickLinks = [
+  { label: "Community updates", href: "/news" },
+  { label: "Find jobs", href: "/jobs" },
+  { label: "Local businesses", href: "/businesses" },
+  { label: "Marketplace", href: "/marketplace" },
+  { label: "Events", href: "/events" },
+]
+
 export default function LandingPage() {
   const { t } = useTranslations()
-  const [stats, setStats] = useState<Stats>({ residents: 0, jobs: 0, businesses: 0, activeUsers: 0 })
+  const [stats, setStats] = useState<Stats | null>(null)
 
-  const [loadingStats, setLoadingStats] = useState(true)
-  
   useEffect(() => {
+    let active = true
+
     fetch("/api/stats")
-      .then((r) => r.json())
-      .then(setStats)
-      .catch(() => {})
-      .finally(() => setLoadingStats(false))
+      .then((response) => {
+        if (!response.ok) throw new Error("Unable to load community statistics")
+        return response.json()
+      })
+      .then((data: Stats) => {
+        if (active) setStats(data)
+      })
+      .catch(() => {
+        if (active) setStats(null)
+      })
+
+    return () => {
+      active = false
+    }
   }, [])
 
-  const features = [
-    { icon: "MessageSquare" as const, title: t.landing.featureChat, desc: t.landing.featureChatDesc },
-    { icon: "Briefcase" as const, title: t.landing.featureJobs, desc: t.landing.featureJobsDesc },
-    { icon: "MapPin" as const, title: t.landing.featureMap, desc: t.landing.featureMapDesc },
-    { icon: "Store" as const, title: t.landing.featureBiz, desc: t.landing.featureBizDesc },
-    { icon: "Video" as const, title: t.landing.featureVideo, desc: t.landing.featureVideoDesc },
-    { icon: "Shield" as const, title: t.landing.featureAlert, desc: t.landing.featureAlertDesc },
-  ]
-
-  const statItems = [
-    { label: t.landing.statResidents, value: stats.residents > 0 ? stats.residents.toLocaleString() : (loadingStats ? "—" : "2,000+") },
-    { label: t.landing.statJobs, value: stats.jobs > 0 ? stats.jobs.toLocaleString() : (loadingStats ? "—" : "150+") },
-    { label: t.landing.statBiz, value: stats.businesses > 0 ? stats.businesses.toLocaleString() : (loadingStats ? "—" : "80+") },
-    { label: t.landing.statActive, value: stats.activeUsers > 0 ? stats.activeUsers.toLocaleString() : (loadingStats ? "—" : "500+") },
-  ]
-
-  const aboutItems = [
-    { icon: ShieldCheck, title: t.landing.aboutItem1Title, desc: t.landing.aboutItem1Desc },
-    { icon: Zap, title: t.landing.aboutItem2Title, desc: t.landing.aboutItem2Desc },
-    { icon: Globe2, title: t.landing.aboutItem3Title, desc: t.landing.aboutItem3Desc },
-  ]
-
-  const testimonials = [
-    { name: t.landing.testimonial1Name, quote: t.landing.testimonial1Quote },
-    { name: t.landing.testimonial2Name, quote: t.landing.testimonial2Quote },
-    { name: t.landing.testimonial3Name, quote: t.landing.testimonial3Quote },
-  ]
-
-  const faqs = [
-    { q: t.landing.faq1Q, a: t.landing.faq1A },
-    { q: t.landing.faq2Q, a: t.landing.faq2A },
-    { q: t.landing.faq3Q, a: t.landing.faq3A },
-    { q: t.landing.faq4Q, a: t.landing.faq4A },
-    { q: t.landing.faq5Q, a: t.landing.faq5A },
-  ]
-
-  const steps = [
-    { icon: "UserPlus" as const, title: t.landing.step1Title, desc: t.landing.step1Desc },
-    { icon: "MessageCircle" as const, title: t.landing.step2Title, desc: t.landing.step2Desc },
-    { icon: "HeartHandshake" as const, title: t.landing.step3Title, desc: t.landing.step3Desc },
-  ]
+  const statItems = stats
+    ? [
+        { label: "Community members", value: stats.residents },
+        { label: "Job opportunities", value: stats.jobs },
+        { label: "Local businesses", value: stats.businesses },
+        { label: "Active members", value: stats.activeUsers },
+      ].filter((item) => Number.isFinite(item.value) && item.value > 0)
+    : []
 
   return (
-    <div className="flex flex-col min-h-dvh">
-      {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-zinc-100 bg-white/80 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/80">
-        <div className="mx-auto max-w-6xl flex h-16 items-center justify-between px-4">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-emerald-700 flex items-center justify-center">
-              <MessageSquare className="h-4 w-4 text-white" />
-            </div>
-            <span className="font-semibold text-lg dark:text-zinc-100">{t.site.name}</span>
-          </div>
-          <div className="flex items-center gap-2">
+    <main className="min-h-dvh overflow-hidden bg-[#FAF9F6] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <header className="sticky top-0 z-50 border-b border-white/60 bg-[#FAF9F6]/90 backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-950/90">
+        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/" aria-label="Githogoro home" className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-800 text-white shadow-lg shadow-emerald-950/15">
+              <MessageSquare className="h-5 w-5" />
+            </span>
+            <span>
+              <span className="block text-lg font-bold leading-tight tracking-tight">{t.site.name}</span>
+              <span className="hidden text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-700 sm:block dark:text-emerald-400">
+                Our community, connected
+              </span>
+            </span>
+          </Link>
+
+          <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
+            <a href="#features" className="text-sm font-medium text-zinc-600 transition-colors hover:text-emerald-800 dark:text-zinc-300 dark:hover:text-emerald-400">Explore</a>
+            <a href="#about" className="text-sm font-medium text-zinc-600 transition-colors hover:text-emerald-800 dark:text-zinc-300 dark:hover:text-emerald-400">About</a>
+            <a href="#how-it-works" className="text-sm font-medium text-zinc-600 transition-colors hover:text-emerald-800 dark:text-zinc-300 dark:hover:text-emerald-400">How it works</a>
+            <Link href="/news" className="text-sm font-medium text-zinc-600 transition-colors hover:text-emerald-800 dark:text-zinc-300 dark:hover:text-emerald-400">Updates</Link>
+          </nav>
+
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <LanguageToggle />
             <DarkModeToggle />
-            <Link
-              href="/login"
-              className="hidden sm:inline-flex h-9 items-center justify-center rounded-xl px-4 text-sm font-medium text-zinc-700 hover:bg-zinc-100 transition-colors dark:text-zinc-300 dark:hover:bg-zinc-800"
-            >
+            <Link href="/login" className="hidden rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 sm:inline-flex dark:text-zinc-200 dark:hover:bg-zinc-800">
               {t.nav.login}
             </Link>
-            <Link
-              href="/signup"
-              className="inline-flex h-9 items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-medium text-white hover:bg-emerald-800 transition-colors shadow-sm dark:bg-emerald-700 dark:hover:bg-emerald-600"
-            >
-              {t.nav.getStarted}
+            <Link href="/signup" className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-800 px-4 text-sm font-semibold text-white shadow-md shadow-emerald-950/15 transition-all hover:-translate-y-0.5 hover:bg-emerald-900 sm:px-5">
+              <span className="hidden sm:inline">{t.nav.getStarted}</span>
+              <span className="sm:hidden">Join</span>
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden text-white min-h-[90vh] sm:min-h-screen">
-        <div className="absolute inset-0">
+      <section className="relative isolate min-h-[690px] overflow-hidden bg-[#123D2E] text-white sm:min-h-[740px]">
+        <div className="absolute inset-0 -z-20">
           <Image
             src="/hero.webp"
-            alt=""
+            alt="A view across the Githogoro neighbourhood"
             fill
             priority
             sizes="100vw"
             quality={90}
             className="object-cover object-center"
+            style={{ objectPosition: "center 82%" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/70 via-emerald-900/40 to-transparent dark:from-zinc-950/80 dark:via-zinc-950/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/60 via-transparent to-black/5 dark:from-zinc-950/70" />
         </div>
-        <div className="mx-auto max-w-6xl px-4 pt-32 sm:pt-40 md:pt-52 pb-24 sm:pb-28 relative">
-          <div className="max-w-2xl flex flex-col items-center text-center mx-auto">
-            <h1 className="text-3xl min-[420px]:text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.15] mb-6 [text-shadow:0_2px_10px_rgba(0,0,0,0.5)] text-balance">
-              {t.landing.hero}{" "}
-              <span className="text-amber-400 whitespace-nowrap">{t.landing.community}</span>
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,31,23,0.96)_0%,rgba(7,43,31,0.88)_48%,rgba(7,43,31,0.46)_100%)]" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(4,25,19,0.88)_0%,transparent_48%,rgba(4,25,19,0.22)_100%)]" />
+        <div className="mx-auto flex min-h-[610px] max-w-7xl items-center px-4 pb-20 pt-24 sm:min-h-[650px] sm:px-6 sm:pb-24 lg:px-8">
+          <div className="max-w-3xl">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-50 backdrop-blur-md">
+              <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_0_4px_rgba(251,191,36,0.15)]" />
+              Githogoro Connect · Our digital community
+            </div>
+            <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-6xl lg:text-7xl">
+              One village.
+              <span className="block text-amber-400">One community.</span>
+              One connection.
             </h1>
-            <p className="text-lg sm:text-xl text-emerald-100/90 dark:text-zinc-100/90 max-w-lg max-sm:max-w-[22rem] mb-8 leading-relaxed [text-shadow:0_1px_6px_rgba(0,0,0,0.55)] text-pretty">
-              {t.landing.heroDesc}
+            <p className="mt-7 max-w-2xl text-base leading-8 text-emerald-50/90 sm:text-xl">
+              Your digital home for Githogoro. Connect with neighbours, discover local jobs and businesses, explore community updates and stay close to what is happening around you.
             </p>
-            <div className="flex flex-col min-[380px]:flex-row gap-3 min-[380px]:gap-4 w-full min-[380px]:w-auto max-w-[20rem] min-[380px]:max-w-none mx-auto">
-              <Link
-                href="/signup"
-                className="inline-flex h-12 items-center justify-center rounded-xl bg-amber-500 px-8 text-base font-semibold text-white hover:bg-amber-600 transition-all shadow-lg shadow-amber-500/30 w-full min-[380px]:w-auto dark:bg-amber-500 dark:hover:bg-amber-400"
-              >
-                {t.nav.signUp}
-                <ChevronRight className="ml-2 h-5 w-5" />
+            <div className="mt-9 flex flex-col gap-3 min-[420px]:flex-row">
+              <Link href="/signup" className="inline-flex h-14 items-center justify-center gap-3 rounded-2xl bg-amber-500 px-7 text-base font-bold text-[#17251D] shadow-xl shadow-black/20 transition-all hover:-translate-y-1 hover:bg-amber-400">
+                Join the community <ArrowRight className="h-5 w-5" />
               </Link>
-              <Link
-                href="/login"
-                className="inline-flex h-12 items-center justify-center rounded-xl border border-white/30 bg-white/15 backdrop-blur-md px-8 text-base font-medium text-white hover:bg-white/25 transition-all w-full min-[380px]:w-auto dark:border-white/20 dark:bg-white/10 dark:hover:bg-white/20"
-              >
-                {t.nav.signIn}
-              </Link>
+              <a href="#features" className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl border border-white/35 bg-white/10 px-7 text-base font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20">
+                Explore Githogoro <ChevronRight className="h-5 w-5" />
+              </a>
+            </div>
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-emerald-50/80">
+              <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-amber-400" /> Built around our community</span>
+              <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-amber-400" /> Githogoro, Nairobi</span>
             </div>
           </div>
         </div>
-        {/* Stats bar */}
-        <div className="border-t border-white/10 dark:border-white/10">
-          <div className="mx-auto max-w-6xl px-4 py-6">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {statItems.map((stat) => (
-                <div key={stat.label} className="text-center">
-                  <div className="text-2xl sm:text-3xl font-bold text-amber-400">{stat.value}</div>
-                  <div className="text-sm text-emerald-100/70 dark:text-zinc-100/70">{stat.label}</div>
+        {statItems.length > 0 && (
+          <div className="border-t border-white/15 bg-[#08291F]/65 backdrop-blur-lg">
+            <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-4 py-6 sm:grid-cols-4 sm:px-6 lg:px-8">
+              {statItems.map((item) => (
+                <div key={item.label} className="text-center sm:text-left">
+                  <p className="text-2xl font-bold text-amber-400 sm:text-3xl">{item.value.toLocaleString()}</p>
+                  <p className="mt-1 text-xs font-medium text-emerald-50/75 sm:text-sm">{item.label}</p>
                 </div>
               ))}
             </div>
           </div>
+        )}
+      </section>
+
+      <section className="border-b border-emerald-100 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"><Globe2 className="h-5 w-5" /></span>
+            <div>
+              <p className="font-semibold">Rooted in Githogoro. Open to our people everywhere.</p>
+              <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">A shared space for residents, neighbours and people connected to the village.</p>
+            </div>
+          </div>
+          <Link href="/signup" className="shrink-0 text-sm font-bold text-emerald-800 hover:text-emerald-600 dark:text-emerald-300">
+            Become a member <ArrowRight className="ml-1 inline h-4 w-4" />
+          </Link>
         </div>
       </section>
 
-      {/* Trust Bar */}
-      <section className="py-6 border-y border-zinc-100 bg-white/90 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-        <div className="mx-auto max-w-6xl px-4 text-center">
-          <p className="text-sm sm:text-base font-medium text-zinc-600 dark:text-zinc-300 flex items-center justify-center gap-2">
-            <CheckCircle className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600 dark:text-emerald-400" />
-            {t.landing.trustBar}
-          </p>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section className="py-20 sm:py-28 dark:bg-zinc-950">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 dark:text-zinc-100">{t.landing.aboutTitle}</h2>
-            <p className="text-lg sm:text-xl text-zinc-600 max-w-3xl mx-auto leading-relaxed dark:text-zinc-400">
-              {t.landing.aboutDesc}
-            </p>
+      <section id="features" className="scroll-mt-24 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-400">Explore the platform</p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl dark:text-white">A little closer to everything that matters.</h2>
+            <p className="mt-5 text-base leading-7 text-zinc-600 sm:text-lg dark:text-zinc-400">Useful local information, opportunities and connections — brought together in one place for the Githogoro community.</p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {aboutItems.map((item) => (
-              <div key={item.title} className="text-center p-6 rounded-2xl bg-white border border-zinc-100 dark:bg-zinc-900 dark:border-zinc-800 shadow-sm hover:shadow-md transition-shadow">
-                <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 mb-4">
-                  <item.icon className="h-7 w-7 text-emerald-700 dark:text-emerald-300" />
-                </div>
-                <h3 className="text-lg font-semibold mb-2 dark:text-zinc-100">{item.title}</h3>
-                <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="py-20 sm:py-28 bg-gradient-to-b from-white to-emerald-50/40 dark:from-zinc-950 dark:to-zinc-900/70">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 dark:text-zinc-100">{t.landing.featuresTitle}</h2>
-            <p className="text-zinc-500 max-w-lg mx-auto dark:text-zinc-400">
-              {t.landing.featuresDesc}
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((feature) => (
-              <div
-                key={feature.title}
-                className="group rounded-2xl border border-zinc-100 bg-white p-6 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-900/5 hover:border-emerald-100 transition-all duration-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800/40 dark:hover:shadow-emerald-900/10"
-              >
-                <div className="h-12 w-12 rounded-xl bg-emerald-100 flex items-center justify-center mb-4 group-hover:bg-emerald-700 group-hover:scale-110 transition-all duration-300 dark:bg-emerald-900/40 dark:group-hover:bg-emerald-700">
-                  {(() => { const Icon = icons[feature.icon]; return <Icon className="h-6 w-6 text-emerald-700 group-hover:text-white transition-colors dark:text-emerald-300" /> })()}
-                </div>
-                <h3 className="font-semibold text-lg mb-2 dark:text-zinc-100">{feature.title}</h3>
-                <p className="text-zinc-500 text-sm leading-relaxed dark:text-zinc-400">{feature.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section className="py-20 sm:py-28 bg-gradient-to-b from-white to-emerald-50/40 dark:from-zinc-950 dark:to-zinc-900/70">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 dark:text-zinc-100">{t.landing.stepsTitle}</h2>
-            <p className="text-zinc-500 max-w-lg mx-auto dark:text-zinc-400">{t.landing.stepsDesc}</p>
-          </div>
-          <div className="grid sm:grid-cols-3 gap-10 sm:gap-8">
-            {steps.map((step, i) => {
-              const Icon = stepIcons[step.icon]
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((feature, index) => {
+              const Icon = feature.icon
               return (
-                <div key={step.title} className="relative text-center">
-                  {i < 2 && (
-                    <div className="hidden sm:block absolute top-7 left-[calc(50%+3.5rem)] w-[calc(100%-7rem)] border-t-2 border-dashed border-emerald-200 dark:border-emerald-900/60" />
-                  )}
-                  <div className="relative inline-flex h-14 w-14 rounded-2xl bg-emerald-700 text-white items-center justify-center shadow-lg shadow-emerald-700/30 mb-5 dark:bg-emerald-700 dark:shadow-emerald-900/40">
-                    <Icon className="h-6 w-6" />
-                    <span className="absolute -top-2 -right-2 h-6 w-6 rounded-full bg-amber-500 text-xs font-bold flex items-center justify-center shadow dark:bg-amber-500">
-                      {i + 1}
-                    </span>
+                <article key={feature.title} className="group relative flex min-h-[260px] flex-col rounded-3xl border border-zinc-200/80 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-950/5 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800">
+                  <div className="flex items-start justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800 transition-colors group-hover:bg-emerald-800 group-hover:text-white dark:bg-emerald-900/40 dark:text-emerald-300 dark:group-hover:bg-emerald-700"><Icon className="h-5 w-5" /></span>
+                    <span className="text-xs font-bold tracking-widest text-zinc-300 dark:text-zinc-700">0{index + 1}</span>
                   </div>
-                  <h3 className="font-semibold text-lg mb-2 dark:text-zinc-100">{step.title}</h3>
-                  <p className="text-zinc-500 text-sm leading-relaxed max-w-xs mx-auto dark:text-zinc-400">{step.desc}</p>
+                  <h3 className="mt-6 text-xl font-bold text-zinc-900 dark:text-white">{feature.title}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{feature.description}</p>
+                  <Link href={feature.href} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-emerald-800 transition-all group-hover:gap-3 dark:text-emerald-300">
+                    {feature.link} <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="scroll-mt-24 bg-[#F0F4EF] py-20 dark:bg-zinc-900/70 sm:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_0.9fr] lg:px-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-400">Our village. Our pride. Our future.</p>
+            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-zinc-900 sm:text-5xl dark:text-white">More than a place. <span className="text-emerald-800 dark:text-emerald-400">A community.</span></h2>
+            <p className="mt-6 text-base leading-8 text-zinc-600 dark:text-zinc-300">Githogoro Connect is a digital meeting point for the people, businesses and everyday life of Githogoro. It is designed to make it easier to find useful local information, discover opportunities and stay connected with the people around us.</p>
+            <p className="mt-4 text-base leading-8 text-zinc-600 dark:text-zinc-300">Whether you live here today or carry a connection to Githogoro from somewhere else, you can be part of a community that shares knowledge, supports local enterprise and looks out for one another.</p>
+            <Link href="/signup" className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-emerald-800 px-6 text-sm font-bold text-white shadow-lg shadow-emerald-950/10 transition-all hover:-translate-y-0.5 hover:bg-emerald-900">Be part of it <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+          <div className="relative">
+            <div className="absolute -inset-4 rounded-[2rem] bg-emerald-200/60 blur-2xl dark:bg-emerald-900/20" />
+            <div className="relative overflow-hidden rounded-[2rem] border-8 border-white shadow-2xl shadow-emerald-950/10 dark:border-zinc-800">
+              <Image src="/hero.jpg" alt="Homes and neighbourhood life in Githogoro" width={1000} height={760} className="h-[360px] w-full object-cover sm:h-[470px]" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#09271D]/90 to-transparent p-7 pt-20 text-white">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">Githogoro, Nairobi</p>
+                <p className="mt-2 text-2xl font-bold">Our village. Our shared future.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="scroll-mt-24 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-400">Getting started is simple</p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">Your community is three steps away.</h2>
+            <p className="mt-5 text-zinc-600 dark:text-zinc-400">Create an account, explore what is happening and join the conversation.</p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-3">
+            {steps.map((step) => {
+              const Icon = step.icon
+              return (
+                <div key={step.number} className="relative rounded-3xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-800 text-white"><Icon className="h-6 w-6" /></span>
+                    <span className="text-4xl font-black tracking-tight text-emerald-100 dark:text-emerald-950">{step.number}</span>
+                  </div>
+                  <h3 className="mt-7 text-xl font-bold">{step.title}</h3>
+                  <p className="mt-3 leading-7 text-zinc-600 dark:text-zinc-400">{step.description}</p>
                 </div>
               )
             })}
@@ -250,171 +323,53 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-20 sm:py-28 dark:bg-zinc-950">
-        <div className="mx-auto max-w-6xl px-4 text-center">
-          <div className="mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 dark:text-zinc-100">{t.landing.statsTitle}</h2>
-            <p className="text-lg text-zinc-600 max-w-2xl mx-auto dark:text-zinc-400">{t.landing.statsDesc}</p>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="p-6 rounded-2xl bg-white border border-zinc-100 dark:bg-zinc-900 dark:border-zinc-800 shadow-sm">
-              <div className="text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-300 mb-2">{stats.residents > 0 ? stats.residents.toLocaleString() : "2,000+"}</div>
-              <p className="text-zinc-600 dark:text-zinc-400">{t.landing.statResidents}</p>
-            </div>
-            <div className="p-6 rounded-2xl bg-white border border-zinc-100 dark:bg-zinc-900 dark:border-zinc-800 shadow-sm">
-              <div className="text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-300 mb-2">{stats.jobs > 0 ? stats.jobs.toLocaleString() : "150+"}</div>
-              <p className="text-zinc-600 dark:text-zinc-400">{t.landing.statJobs}</p>
-            </div>
-            <div className="p-6 rounded-2xl bg-white border border-zinc-100 dark:bg-zinc-900 dark:border-zinc-800 shadow-sm">
-              <div className="text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-300 mb-2">{stats.businesses > 0 ? stats.businesses.toLocaleString() : "80+"}</div>
-              <p className="text-zinc-600 dark:text-zinc-400">{t.landing.statBiz}</p>
-            </div>
-            <div className="p-6 rounded-2xl bg-white border border-zinc-100 dark:bg-zinc-900 dark:border-zinc-800 shadow-sm">
-              <div className="text-3xl sm:text-4xl font-bold text-emerald-700 dark:text-emerald-300 mb-2">{stats.activeUsers > 0 ? stats.activeUsers.toLocaleString() : "500+"}</div>
-              <p className="text-zinc-600 dark:text-zinc-400">{t.landing.statActive}</p>
-            </div>
+      <section className="px-4 pb-20 sm:px-6 sm:pb-28 lg:px-8">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#123D2E] px-6 py-16 text-center text-white shadow-2xl shadow-emerald-950/15 sm:px-12 sm:py-20">
+          <div className="absolute -right-20 -top-32 h-80 w-80 rounded-full border-[50px] border-white/5" />
+          <div className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full border-[60px] border-amber-400/10" />
+          <div className="relative mx-auto max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-50"><Zap className="h-4 w-4 text-amber-400" /> The community starts with you</span>
+            <h2 className="mt-6 text-3xl font-bold tracking-tight sm:text-5xl">Your people. Your place. Your community.</h2>
+            <p className="mt-5 text-base leading-7 text-emerald-50/85 sm:text-lg">Join Githogoro Connect and help build a more informed, supportive and connected neighbourhood.</p>
+            <Link href="/signup" className="mt-8 inline-flex h-14 items-center justify-center gap-3 rounded-2xl bg-amber-500 px-8 text-base font-bold text-[#17251D] shadow-xl transition-all hover:-translate-y-1 hover:bg-amber-400">Create your account <ArrowRight className="h-5 w-5" /></Link>
+            <p className="mt-4 text-xs text-emerald-100/65">Already a member? <Link href="/login" className="font-semibold text-white underline decoration-amber-400 underline-offset-4">Sign in here</Link>.</p>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-20 sm:py-28 bg-gradient-to-b from-white to-emerald-50/40 dark:from-zinc-950 dark:to-zinc-900/70">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 dark:text-zinc-100">{t.landing.testimonialTitle}</h2>
-            <p className="text-zinc-600 max-w-2xl mx-auto dark:text-zinc-400">{t.landing.testimonialDesc}</p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {testimonials.map((testimonial) => (
-              <div key={testimonial.name} className="p-6 rounded-2xl bg-white border border-zinc-100 dark:bg-zinc-900 dark:border-zinc-800 shadow-sm">
-                <div className="flex items-center gap-1 mb-3">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <p className="text-zinc-700 dark:text-zinc-300 mb-4 leading-relaxed">“{testimonial.quote}”</p>
-                <p className="font-semibold dark:text-zinc-100">{testimonial.name}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-20 sm:py-28 dark:bg-zinc-950">
-        <div className="mx-auto max-w-4xl px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4 dark:text-zinc-100">{t.landing.faqTitle}</h2>
-            <p className="text-zinc-600 max-w-2xl mx-auto dark:text-zinc-400">{t.landing.faqDesc}</p>
-          </div>
-          <div className="space-y-4">
-            {faqs.map((faq) => (
-              <div key={faq.q} className="rounded-xl border border-zinc-100 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="flex items-start gap-3">
-                  <HelpCircle className="h-5 w-5 text-emerald-600 dark:text-emerald-400 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <h3 className="font-semibold mb-2 dark:text-zinc-100">{faq.q}</h3>
-                    <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">{faq.a}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 bg-gradient-to-r from-emerald-700 to-emerald-800 text-white dark:from-emerald-800 dark:to-emerald-900">
-        <div className="mx-auto max-w-6xl px-4 text-center">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-              {t.landing.ctaTitle}
-            </h2>
-            <p className="text-emerald-100 mb-8 text-lg leading-relaxed">
-              {t.landing.ctaDesc}
-            </p>
-            <Link
-              href="/signup"
-              className="inline-flex h-12 items-center justify-center rounded-xl bg-white text-emerald-700 px-8 text-base font-semibold hover:bg-emerald-50 transition-all shadow-lg"
-            >
-              {t.landing.ctaButton}
-              <ChevronRight className="ml-2 h-5 w-5" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* About Githogoro — SEO content */}
-      <section className="py-20 sm:py-28 bg-white dark:bg-zinc-900">
-        <div className="mx-auto max-w-3xl px-4">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-center dark:text-zinc-100">
-            {t.landing.seoTitle}
-          </h2>
-          <div className="space-y-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            <p>{t.landing.seoP1}</p>
-            <p>{t.landing.seoP2}</p>
-            <p>{t.landing.seoP3}</p>
-          </div>
-          <div className="mt-10">
-            <h3 className="text-lg font-semibold mb-4 text-center dark:text-zinc-100">
-              {t.landing.seoLinksTitle}
-            </h3>
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-              <Link href="/news" className="font-medium text-emerald-700 hover:underline dark:text-emerald-300">
-                {t.landing.seoLinkNews}
+      <footer className="border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+            <div>
+              <Link href="/" className="inline-flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-800 text-white"><MessageSquare className="h-5 w-5" /></span>
+                <span className="text-lg font-bold">{t.site.name}</span>
               </Link>
-              <Link href="/jobs" className="font-medium text-emerald-700 hover:underline dark:text-emerald-300">
-                {t.landing.seoLinkJobs}
-              </Link>
-              <Link href="/businesses" className="font-medium text-emerald-700 hover:underline dark:text-emerald-300">
-                {t.landing.seoLinkBusinesses}
-              </Link>
-              <Link href="/marketplace" className="font-medium text-emerald-700 hover:underline dark:text-emerald-300">
-                {t.landing.seoLinkMarketplace}
-              </Link>
-              <Link href="/events" className="font-medium text-emerald-700 hover:underline dark:text-emerald-300">
-                {t.landing.seoLinkEvents}
-              </Link>
+              <p className="mt-4 max-w-sm text-sm leading-7 text-zinc-500 dark:text-zinc-400">A digital home for Githogoro — connecting neighbours, local opportunities and the businesses that make our community.</p>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold">Explore</h3>
+              <ul className="mt-4 space-y-3">
+                {quickLinks.map((item) => <li key={item.href}><Link href={item.href} className="text-sm text-zinc-500 transition-colors hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300">{item.label}</Link></li>)}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-sm font-bold">Your account</h3>
+              <ul className="mt-4 space-y-3">
+                <li><Link href="/signup" className="text-sm text-zinc-500 hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300">Create an account</Link></li>
+                <li><Link href="/login" className="text-sm text-zinc-500 hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300">Sign in</Link></li>
+                <li><Link href="/privacy" className="text-sm text-zinc-500 hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300">Privacy policy</Link></li>
+                <li><Link href="/terms" className="text-sm text-zinc-500 hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300">Terms of service</Link></li>
+                <li><Link href="/data-deletion" className="text-sm text-zinc-500 hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300">Data deletion</Link></li>
+              </ul>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-zinc-200 bg-white py-8 dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="mx-auto max-w-6xl px-4 text-center">
-          <nav className="mb-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-zinc-500 dark:text-zinc-400">
-            <Link href="/news" className="hover:text-emerald-700 dark:hover:text-emerald-300">
-              News
-            </Link>
-            <Link href="/jobs" className="hover:text-emerald-700 dark:hover:text-emerald-300">
-              Jobs
-            </Link>
-            <Link href="/businesses" className="hover:text-emerald-700 dark:hover:text-emerald-300">
-              Businesses
-            </Link>
-            <Link href="/marketplace" className="hover:text-emerald-700 dark:hover:text-emerald-300">
-              Marketplace
-            </Link>
-            <Link href="/events" className="hover:text-emerald-700 dark:hover:text-emerald-300">
-              Events
-            </Link>
-            <Link href="/privacy" className="hover:text-emerald-700 dark:hover:text-emerald-300">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-emerald-700 dark:hover:text-emerald-300">
-              Terms of Service
-            </Link>
-            <Link href="/data-deletion" className="hover:text-emerald-700 dark:hover:text-emerald-300">
-              Data Deletion
-            </Link>
-          </nav>
-          <p className="text-sm text-zinc-400 dark:text-zinc-500">
-            &copy; {FOOTER_YEAR} {t.site.name}. {t.landing.footer}
-          </p>
+          <div className="mt-10 flex flex-col gap-3 border-t border-zinc-100 pt-6 text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:text-zinc-500">
+            <p>© {new Date().getFullYear()} {t.site.name}. {t.landing.footer}</p>
+            <p>Made for the people of Githogoro.</p>
+          </div>
         </div>
       </footer>
-    </div>
+    </main>
   )
 }
