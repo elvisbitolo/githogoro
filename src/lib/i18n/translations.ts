@@ -25,6 +25,9 @@ export const en = {
     getStarted: "Get Started",
     joinFree: "Join Free",
     signIn: "Sign In",
+    features: "Features",
+    howItWorks: "How it works",
+    community: "Community",
   },
   landing: {
     karibu: "Karibu Githogoro",
@@ -137,6 +140,8 @@ export const en = {
     continueWithGoogle: "Continue with Google",
     continueWithFacebook: "Continue with Facebook",
     orDivider: "or",
+    freeForResidents: "Free for residents, always",
+    secureCommunity: "A safe space for neighbours",
   },
   dashboard: {
     welcome: "Karibu",
@@ -252,6 +257,9 @@ export const sw: typeof en = {
     getStarted: "Anza",
     joinFree: "Jiunge Bure",
     signIn: "Ingia",
+    features: "Vipengele",
+    howItWorks: "Jinsi inavyofanya kazi",
+    community: "Jamii",
   },
   landing: {
     karibu: "Karibu Githogoro",
@@ -364,6 +372,8 @@ export const sw: typeof en = {
     continueWithGoogle: "Endelea na Google",
     continueWithFacebook: "Endelea na Facebook",
     orDivider: "au",
+    freeForResidents: "Bure kwa wakazi, daima",
+    secureCommunity: "Nafasi salama kwa majirani",
   },
   dashboard: {
     welcome: "Karibu",

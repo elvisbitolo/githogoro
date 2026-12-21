@@ -4,10 +4,10 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/client"
+import { AuthShell } from "@/components/auth-shell"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Phone, Lock, ArrowRight, MessageSquare, Eye, EyeOff, AlertCircle } from "lucide-react"
-import { LanguageToggle } from "@/components/LanguageToggle"
+import { Phone, Lock, ArrowRight, Eye, EyeOff, AlertCircle } from "lucide-react"
 import { useTranslations } from "@/lib/i18n/context"
 
 const PHONE_REGEX = /^07\d{8}$/
@@ -137,127 +137,116 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center px-4 bg-gradient-to-b from-emerald-50 to-[#FAF9F6]">
-      <div className="w-full max-w-sm relative">
-        <div className="text-center mb-8">
-          <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-700 mb-4">
-            <MessageSquare className="h-8 w-8 text-white" />
+    <AuthShell title={t.auth.loginTitle} subtitle={t.auth.loginSubtitle}>
+      <div className="space-y-2.5">
+        <Button
+          type="button"
+          variant="outline"
+          className="h-11 w-full"
+          onClick={handleGoogleLogin}
+          disabled={loading}
+        >
+          <GoogleIcon />
+          <span className="ml-2">{t.auth.continueWithGoogle}</span>
+        </Button>
+
+        <Button
+          type="button"
+          variant="outline"
+          className="h-11 w-full"
+          onClick={handleFacebookLogin}
+          disabled={loading}
+        >
+          <FacebookIcon />
+          <span className="ml-2">{t.auth.continueWithFacebook}</span>
+        </Button>
+      </div>
+
+      <div className="my-6 flex items-center gap-3">
+        <span className="h-px flex-1 bg-zinc-200 dark:bg-white/10" />
+        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+          {t.auth.orDivider}
+        </span>
+        <span className="h-px flex-1 bg-zinc-200 dark:bg-white/10" />
+      </div>
+
+      <form onSubmit={handleLogin} className="space-y-5">
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{t.auth.phoneNumber}</label>
+          <div className="relative">
+            <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+            <Input
+              type="tel"
+              inputMode="numeric"
+              placeholder="0712 345 678"
+              value={phone}
+              onChange={(e) => handlePhoneChange(e.target.value)}
+              onBlur={() => { setTouched((p) => ({ ...p, phone: true })); setPhoneError(validatePhone(phone)) }}
+              className={`h-11 pl-11 ${phoneError ? "border-red-400 focus-visible:ring-red-500" : ""}`}
+              maxLength={10}
+              required
+            />
           </div>
-          <div className="absolute top-0 right-0">
-            <LanguageToggle />
-          </div>
-          <h1 className="text-2xl font-bold">{t.auth.loginTitle}</h1>
-          <p className="text-zinc-500 mt-1">{t.auth.loginSubtitle}</p>
+          {phoneError && (
+            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
+              <AlertCircle className="h-3 w-3" /> {phoneError}
+            </p>
+          )}
         </div>
 
         <div className="space-y-2">
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full"
-            onClick={handleGoogleLogin}
-            disabled={loading}
-          >
-            <GoogleIcon />
-            <span className="ml-2">{t.auth.continueWithGoogle}</span>
-          </Button>
-
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full"
-            onClick={handleFacebookLogin}
-            disabled={loading}
-          >
-            <FacebookIcon />
-            <span className="ml-2">{t.auth.continueWithFacebook}</span>
-          </Button>
+          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{t.auth.password}</label>
+          <div className="relative">
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+            <Input
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="h-11 pl-11 pr-11"
+              required
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-3 my-4">
-          <span className="h-px flex-1 bg-zinc-200" />
-          <span className="text-xs uppercase text-zinc-400">{t.auth.orDivider}</span>
-          <span className="h-px flex-1 bg-zinc-200" />
-        </div>
-
-        <form onSubmit={handleLogin} className="space-y-4">
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-zinc-700">{t.auth.phoneNumber}</label>
-            <div className="relative">
-              <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
-              <Input
-                type="tel"
-                inputMode="numeric"
-                placeholder="0712 345 678"
-                value={phone}
-                onChange={(e) => handlePhoneChange(e.target.value)}
-                onBlur={() => { setTouched((p) => ({ ...p, phone: true })); setPhoneError(validatePhone(phone)) }}
-                className={`pl-10 ${phoneError ? "border-red-400 focus-visible:ring-red-500" : ""}`}
-                maxLength={10}
-                required
-              />
-            </div>
-            {phoneError && (
-              <p className="text-xs text-red-600 flex items-center gap-1 mt-1">
-                <AlertCircle className="h-3 w-3" /> {phoneError}
-              </p>
-            )}
+        {error && (
+          <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{error}</span>
           </div>
+        )}
 
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-zinc-700">{t.auth.password}</label>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
-              <Input
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="pl-10 pr-10"
-                required
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600"
-              >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
-            </div>
-          </div>
+        <Button type="submit" variant="amber" className="h-12 w-full text-base font-semibold" disabled={loading}>
+          {loading ? t.auth.loggingIn : t.auth.login}
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </Button>
 
-          {error && (
-            <div className="flex items-start gap-2.5 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? t.auth.loggingIn : t.auth.login}
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
-
-          <p className="text-center text-sm text-zinc-500">
-            {t.auth.noAccount}{" "}
-            <Link href="/signup" className="text-emerald-700 font-medium hover:underline">
-              {t.auth.signUpLink}
-            </Link>
-          </p>
-        </form>
-
-        <p className="mt-6 text-center text-xs text-zinc-400">
-          By continuing, you agree to our{" "}
-          <Link href="/terms" className="underline hover:text-emerald-700">
-            Terms of Service
-          </Link>{" "}
-          and{" "}
-          <Link href="/privacy" className="underline hover:text-emerald-700">
-            Privacy Policy
+        <p className="text-center text-sm text-zinc-500 dark:text-zinc-400">
+          {t.auth.noAccount}{" "}
+          <Link href="/signup" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
+            {t.auth.signUpLink}
           </Link>
-          .
         </p>
-      </div>
-    </div>
+      </form>
+
+      <p className="mt-7 text-center text-xs leading-5 text-zinc-400">
+        By continuing, you agree to our{" "}
+        <Link href="/terms" className="underline hover:text-emerald-700 dark:hover:text-emerald-400">
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link href="/privacy" className="underline hover:text-emerald-700 dark:hover:text-emerald-400">
+          Privacy Policy
+        </Link>
+        .
+      </p>
+    </AuthShell>
   )
 }
