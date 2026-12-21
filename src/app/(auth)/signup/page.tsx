@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client"
 import { AuthShell } from "@/components/auth-shell"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { ArrowRight, User, Phone, Lock, Eye, EyeOff, AlertCircle, CheckCircle2 } from "lucide-react"
+import { ArrowRight, User, Phone, Lock, Eye, EyeOff, AlertCircle, CheckCircle2, MapPin } from "lucide-react"
 import { useTranslations } from "@/lib/i18n/context"
 import { ZONES } from "@/lib/constants"
 
@@ -245,28 +245,32 @@ export default function SignupPage() {
   const hasFieldError = (field: string) => touched[field] && fieldErrors[field]
 
   return (
-    <AuthShell title={t.auth.joinTitle} subtitle={t.auth.joinSubtitle}>
-      <div className="space-y-2.5">
+    <AuthShell
+      eyebrow={t.auth.createAccountKicker}
+      title={t.auth.joinTitle}
+      subtitle={t.auth.freeForever}
+    >
+      <div className="grid gap-2.5 sm:grid-cols-2">
         <Button
           type="button"
           variant="outline"
-          className="h-11 w-full"
+          className="h-11 w-full gap-2 border-[#DADCE0] bg-white text-[#1A73E8] hover:border-[#4285F4] hover:bg-[#F8FBFF] focus-visible:ring-[#4285F4] dark:bg-white dark:text-[#1A73E8]"
           onClick={handleGoogleSignup}
           disabled={loading}
         >
           <GoogleIcon />
-          <span className="ml-2">{t.auth.continueWithGoogle}</span>
+          <span>{t.auth.continueWithGoogle}</span>
         </Button>
 
         <Button
           type="button"
           variant="outline"
-          className="h-11 w-full"
+          className="h-11 w-full gap-2 border-[#DADCE0] text-[#1877F2] hover:border-[#1877F2] hover:bg-[#F5F8FF] dark:bg-white"
           onClick={handleFacebookSignup}
           disabled={loading}
         >
           <FacebookIcon />
-          <span className="ml-2">{t.auth.continueWithFacebook}</span>
+          <span>{t.auth.continueWithFacebook}</span>
         </Button>
       </div>
 
@@ -278,9 +282,9 @@ export default function SignupPage() {
         <span className="h-px flex-1 bg-zinc-200 dark:bg-white/10" />
       </div>
 
-      <form onSubmit={handleSignup} className="space-y-5">
+      <form onSubmit={handleSignup} className="space-y-4 sm:space-y-5">
         <div className="space-y-2">
-          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{t.auth.fullName}</label>
+          <label className="text-[13px] font-semibold text-zinc-700 dark:text-zinc-300">{t.auth.fullName}</label>
           <div className="relative">
             <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
             <Input
@@ -288,7 +292,7 @@ export default function SignupPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               onBlur={() => handleBlur("name")}
-              className={`h-11 pl-11 ${hasFieldError("name") ? "border-red-400 focus-visible:ring-red-500" : ""}`}
+              className={`h-11 pl-11 dark:border-white/10 dark:bg-zinc-900/70 dark:text-zinc-100 dark:placeholder:text-zinc-500 ${hasFieldError("name") ? "border-red-400 focus-visible:ring-red-500" : ""}`}
               required
             />
           </div>
@@ -300,7 +304,7 @@ export default function SignupPage() {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{t.auth.phoneNumber}</label>
+          <label className="text-[13px] font-semibold text-zinc-700 dark:text-zinc-300">{t.auth.phoneNumber}</label>
           <div className="relative">
             <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
             <Input
@@ -310,7 +314,7 @@ export default function SignupPage() {
               value={phone}
               onChange={(e) => handlePhoneChange(e.target.value)}
               onBlur={() => handleBlur("phone")}
-              className={`h-11 pl-11 ${hasFieldError("phone") ? "border-red-400 focus-visible:ring-red-500" : ""}`}
+              className={`h-11 pl-11 dark:border-white/10 dark:bg-zinc-900/70 dark:text-zinc-100 dark:placeholder:text-zinc-500 ${hasFieldError("phone") ? "border-red-400 focus-visible:ring-red-500" : ""}`}
               maxLength={10}
               required
             />
@@ -327,7 +331,7 @@ export default function SignupPage() {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{t.auth.password}</label>
+          <label className="text-[13px] font-semibold text-zinc-700 dark:text-zinc-300">{t.auth.password}</label>
           <div className="relative">
             <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
             <Input
@@ -336,7 +340,7 @@ export default function SignupPage() {
               value={password}
               onChange={(e) => handlePasswordChange(e.target.value)}
               onBlur={() => handleBlur("password")}
-              className={`h-11 pl-11 pr-11 ${hasFieldError("password") ? "border-red-400 focus-visible:ring-red-500" : ""}`}
+              className={`h-11 pl-11 pr-11 dark:border-white/10 dark:bg-zinc-900/70 dark:text-zinc-100 dark:placeholder:text-zinc-500 ${hasFieldError("password") ? "border-red-400 focus-visible:ring-red-500" : ""}`}
               required
             />
             <button
@@ -378,7 +382,7 @@ export default function SignupPage() {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{t.auth.confirmPassword}</label>
+          <label className="text-[13px] font-semibold text-zinc-700 dark:text-zinc-300">{t.auth.confirmPassword}</label>
           <div className="relative">
             <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
             <Input
@@ -387,7 +391,7 @@ export default function SignupPage() {
               value={confirmPassword}
               onChange={(e) => handleConfirmPasswordChange(e.target.value)}
               onBlur={() => handleBlur("confirmPassword")}
-              className={`h-11 pl-11 ${hasFieldError("confirmPassword") ? "border-red-400 focus-visible:ring-red-500" : ""}`}
+              className={`h-11 pl-11 dark:border-white/10 dark:bg-zinc-900/70 dark:text-zinc-100 dark:placeholder:text-zinc-500 ${hasFieldError("confirmPassword") ? "border-red-400 focus-visible:ring-red-500" : ""}`}
               required
             />
             {!hasFieldError("confirmPassword") && confirmPassword && confirmPassword === password && (
@@ -402,18 +406,21 @@ export default function SignupPage() {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{t.auth.locationZone}</label>
-          <select
-            value={zone}
-            onChange={(e) => setZone(e.target.value)}
-            className="h-11 w-full rounded-xl border border-zinc-200 bg-white px-3 text-sm text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100"
-            required
-          >
-            <option value="">{t.auth.selectZone}</option>
-            {ZONES.map((z) => (
-              <option key={z} value={z}>{z}</option>
-            ))}
-          </select>
+          <label className="text-[13px] font-semibold text-zinc-700 dark:text-zinc-300">{t.auth.locationZone}</label>
+          <div className="relative">
+            <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+            <select
+              value={zone}
+              onChange={(e) => setZone(e.target.value)}
+              className="h-11 w-full rounded-xl border border-zinc-200 bg-white pl-10 pr-3 text-sm text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100"
+              required
+            >
+              <option value="">{t.auth.selectZone}</option>
+              {ZONES.map((z) => (
+                <option key={z} value={z}>{z}</option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {error && (
@@ -423,7 +430,7 @@ export default function SignupPage() {
           </div>
         )}
 
-        <Button type="submit" variant="amber" className="h-12 w-full text-base font-semibold" disabled={loading}>
+        <Button type="submit" variant="amber" className="h-12 w-full text-sm font-bold sm:text-base" disabled={loading}>
           {loading ? t.auth.creating : t.auth.createAccount}
           <ArrowRight className="ml-2 h-4 w-4" />
         </Button>

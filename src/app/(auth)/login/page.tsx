@@ -137,28 +137,32 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthShell title={t.auth.loginTitle} subtitle={t.auth.loginSubtitle}>
-      <div className="space-y-2.5">
+    <AuthShell
+      eyebrow={t.auth.welcomeBackKicker}
+      title={t.auth.welcomeBackTitle}
+      subtitle={t.auth.welcomeBackSubtitle}
+    >
+      <div className="grid gap-2.5 sm:grid-cols-2">
         <Button
           type="button"
           variant="outline"
-          className="h-11 w-full"
+          className="h-11 w-full gap-2 border-[#DADCE0] bg-white text-[#1A73E8] hover:border-[#4285F4] hover:bg-[#F8FBFF] focus-visible:ring-[#4285F4] dark:bg-white dark:text-[#1A73E8]"
           onClick={handleGoogleLogin}
           disabled={loading}
         >
           <GoogleIcon />
-          <span className="ml-2">{t.auth.continueWithGoogle}</span>
+          <span>{t.auth.continueWithGoogle}</span>
         </Button>
 
         <Button
           type="button"
           variant="outline"
-          className="h-11 w-full"
+          className="h-11 w-full gap-2 border-[#DADCE0] text-[#1877F2] hover:border-[#1877F2] hover:bg-[#F5F8FF] dark:bg-white"
           onClick={handleFacebookLogin}
           disabled={loading}
         >
           <FacebookIcon />
-          <span className="ml-2">{t.auth.continueWithFacebook}</span>
+          <span>{t.auth.continueWithFacebook}</span>
         </Button>
       </div>
 
@@ -170,9 +174,9 @@ export default function LoginPage() {
         <span className="h-px flex-1 bg-zinc-200 dark:bg-white/10" />
       </div>
 
-      <form onSubmit={handleLogin} className="space-y-5">
+      <form onSubmit={handleLogin} className="space-y-4 sm:space-y-5">
         <div className="space-y-2">
-          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{t.auth.phoneNumber}</label>
+          <label className="text-[13px] font-semibold text-zinc-700 dark:text-zinc-300">{t.auth.phoneNumber}</label>
           <div className="relative">
             <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
             <Input
@@ -182,20 +186,22 @@ export default function LoginPage() {
               value={phone}
               onChange={(e) => handlePhoneChange(e.target.value)}
               onBlur={() => { setTouched((p) => ({ ...p, phone: true })); setPhoneError(validatePhone(phone)) }}
-              className={`h-11 pl-11 ${phoneError ? "border-red-400 focus-visible:ring-red-500" : ""}`}
+              className={`h-11 pl-11 dark:border-white/10 dark:bg-zinc-900/70 dark:text-zinc-100 dark:placeholder:text-zinc-500 ${phoneError ? "border-red-400 focus-visible:ring-red-500" : ""}`}
               maxLength={10}
               required
             />
           </div>
-          {phoneError && (
+          {phoneError ? (
             <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
               <AlertCircle className="h-3 w-3" /> {phoneError}
             </p>
+          ) : (
+            <p className="text-[11px] text-zinc-400">e.g. 0712345678 (10 digits)</p>
           )}
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">{t.auth.password}</label>
+          <label className="text-[13px] font-semibold text-zinc-700 dark:text-zinc-300">{t.auth.password}</label>
           <div className="relative">
             <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
             <Input
@@ -203,7 +209,7 @@ export default function LoginPage() {
               placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-11 pl-11 pr-11"
+              className="h-11 pl-11 pr-11 dark:border-white/10 dark:bg-zinc-900/70 dark:text-zinc-100 dark:placeholder:text-zinc-500"
               required
             />
             <button
@@ -223,7 +229,7 @@ export default function LoginPage() {
           </div>
         )}
 
-        <Button type="submit" variant="amber" className="h-12 w-full text-base font-semibold" disabled={loading}>
+        <Button type="submit" variant="amber" className="h-12 w-full text-sm font-bold sm:text-base" disabled={loading}>
           {loading ? t.auth.loggingIn : t.auth.login}
           <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
