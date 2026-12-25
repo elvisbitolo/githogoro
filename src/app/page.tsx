@@ -19,6 +19,7 @@ import {
 } from "lucide-react"
 import { DarkModeToggle } from "@/components/dark-mode-toggle"
 import { useTranslations } from "@/lib/i18n/context"
+import { LandingMotion } from "@/components/landing-motion"
 
 const features = [
   {
@@ -98,6 +99,7 @@ export default function LandingPage() {
   const { t } = useTranslations()
   return (
     <main className="min-h-dvh overflow-hidden bg-[#FAF9F6] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <LandingMotion />
       <header className="sticky top-0 z-50 border-b border-white/60 bg-[#FAF9F6]/90 backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-950/90">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link href="/" aria-label="Githogoro home" className="flex items-center gap-3">
@@ -148,7 +150,7 @@ export default function LandingPage() {
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,31,23,0.96)_0%,rgba(7,43,31,0.88)_48%,rgba(7,43,31,0.46)_100%)]" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(4,25,19,0.88)_0%,transparent_48%,rgba(4,25,19,0.22)_100%)]" />
         <div className="mx-auto flex min-h-[610px] max-w-7xl items-center px-4 pb-20 pt-24 sm:min-h-[650px] sm:px-6 sm:pb-24 lg:px-8">
-          <div className="max-w-3xl">
+          <div className="max-w-3xl hero-content">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-50 backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_0_4px_rgba(251,191,36,0.15)]" />
               Githogoro · Our digital community
@@ -203,7 +205,7 @@ export default function LandingPage() {
             {features.map((feature, index) => {
               const Icon = feature.icon
               return (
-                <article key={feature.title} className="group relative flex min-h-[260px] flex-col rounded-3xl border border-zinc-200/80 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-950/5 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800">
+                <article key={feature.title} className="reveal-on-scroll group relative flex min-h-[260px] flex-col rounded-3xl border border-zinc-200/80 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-950/5 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-800">
                   <div className="flex items-start justify-between">
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800 transition-colors group-hover:bg-emerald-800 group-hover:text-white dark:bg-emerald-900/40 dark:text-emerald-300 dark:group-hover:bg-emerald-700"><Icon className="h-5 w-5" /></span>
                     <span className="text-xs font-bold tracking-widest text-zinc-300 dark:text-zinc-700">0{index + 1}</span>
@@ -222,14 +224,14 @@ export default function LandingPage() {
 
       <section id="about" className="scroll-mt-24 bg-[#F0F4EF] py-20 dark:bg-zinc-900/70 sm:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_0.9fr] lg:px-8">
-          <div>
+          <div className="reveal-on-scroll">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-400">Our village. Our pride. Our future.</p>
             <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-zinc-900 sm:text-5xl dark:text-white">More than a place. <span className="text-emerald-800 dark:text-emerald-400">A community.</span></h2>
             <p className="mt-6 text-base leading-8 text-zinc-600 dark:text-zinc-300">Githogoro is a digital meeting point for the people, businesses and everyday life of Githogoro. It is designed to make it easier to find useful local information, discover opportunities and stay connected with the people around us.</p>
             <p className="mt-4 text-base leading-8 text-zinc-600 dark:text-zinc-300">Whether you live here today or carry a connection to Githogoro from somewhere else, you can be part of a community that shares knowledge, supports local enterprise and looks out for one another.</p>
             <Link href="/signup" className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-emerald-800 px-6 text-sm font-bold text-white shadow-lg shadow-emerald-950/10 transition-all hover:-translate-y-0.5 hover:bg-emerald-900">Be part of it <ArrowRight className="h-4 w-4" /></Link>
           </div>
-          <div className="relative">
+          <div className="relative reveal-on-scroll">
             <div className="absolute -inset-4 rounded-[2rem] bg-emerald-200/60 blur-2xl dark:bg-emerald-900/20" />
             <div className="relative overflow-hidden rounded-[2rem] border-8 border-white shadow-2xl shadow-emerald-950/10 dark:border-zinc-800">
               <Image src="/hero.jpg" alt="Homes and neighbourhood life in Githogoro" width={1000} height={760} className="h-[360px] w-full object-cover sm:h-[470px]" />
@@ -253,7 +255,7 @@ export default function LandingPage() {
             {steps.map((step) => {
               const Icon = step.icon
               return (
-                <div key={step.number} className="relative rounded-3xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
+                <div key={step.number} className="reveal-on-scroll relative rounded-3xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900">
                   <div className="flex items-center justify-between">
                     <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-800 text-white"><Icon className="h-6 w-6" /></span>
                     <span className="text-4xl font-black tracking-tight text-emerald-100 dark:text-emerald-950">{step.number}</span>
@@ -271,7 +273,7 @@ export default function LandingPage() {
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#123D2E] px-6 py-16 text-center text-white shadow-2xl shadow-emerald-950/15 sm:px-12 sm:py-20">
           <div className="absolute -right-20 -top-32 h-80 w-80 rounded-full border-[50px] border-white/5" />
           <div className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full border-[60px] border-amber-400/10" />
-          <div className="relative mx-auto max-w-2xl">
+          <div className="relative mx-auto max-w-2xl reveal-on-scroll">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-50"><Zap className="h-4 w-4 text-amber-400" /> The community starts with you</span>
             <h2 className="mt-6 text-3xl font-bold tracking-tight sm:text-5xl">Your people. Your place. Your community.</h2>
             <p className="mt-5 text-base leading-7 text-emerald-50/85 sm:text-lg">Join Githogoro and help build a more informed, supportive and connected neighbourhood.</p>
