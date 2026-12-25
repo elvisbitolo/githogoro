@@ -1,6 +1,3 @@
-"use client"
-
-import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -22,13 +19,6 @@ import {
 } from "lucide-react"
 import { DarkModeToggle } from "@/components/dark-mode-toggle"
 import { useTranslations } from "@/lib/i18n/context"
-
-interface Stats {
-  residents: number
-  jobs: number
-  businesses: number
-  activeUsers: number
-}
 
 const features = [
   {
@@ -106,37 +96,6 @@ const quickLinks = [
 
 export default function LandingPage() {
   const { t } = useTranslations()
-  const [stats, setStats] = useState<Stats | null>(null)
-
-  useEffect(() => {
-    let active = true
-
-    fetch("/api/stats")
-      .then((response) => {
-        if (!response.ok) throw new Error("Unable to load community statistics")
-        return response.json()
-      })
-      .then((data: Stats) => {
-        if (active) setStats(data)
-      })
-      .catch(() => {
-        if (active) setStats(null)
-      })
-
-    return () => {
-      active = false
-    }
-  }, [])
-
-  const statItems = stats
-    ? [
-        { label: "Community members", value: stats.residents },
-        { label: "Job opportunities", value: stats.jobs },
-        { label: "Local businesses", value: stats.businesses },
-        { label: "Active members", value: stats.activeUsers },
-      ].filter((item) => Number.isFinite(item.value) && item.value > 0)
-    : []
-
   return (
     <main className="min-h-dvh overflow-hidden bg-[#FAF9F6] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       <header className="sticky top-0 z-50 border-b border-white/60 bg-[#FAF9F6]/90 backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-950/90">
@@ -216,18 +175,6 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
-        {statItems.length > 0 && (
-          <div className="border-t border-white/15 bg-[#08291F]/65 backdrop-blur-lg">
-            <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-4 py-6 sm:grid-cols-4 sm:px-6 lg:px-8">
-              {statItems.map((item) => (
-                <div key={item.label} className="text-center sm:text-left">
-                  <p className="text-2xl font-bold text-amber-400 sm:text-3xl">{item.value.toLocaleString()}</p>
-                  <p className="mt-1 text-xs font-medium text-emerald-50/75 sm:text-sm">{item.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </section>
 
       <section className="border-b border-emerald-100 bg-white dark:border-zinc-800 dark:bg-zinc-900">
