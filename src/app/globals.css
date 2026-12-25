@@ -61,3 +61,43 @@ button, a, input, textarea, select {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+
+/* Landing page motion: subtle, performant transforms and opacity only. */
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content > * {
+  animation: hero-enter 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+.hero-content > *:nth-child(1) { animation-delay: 80ms; }
+.hero-content > *:nth-child(2) { animation-delay: 180ms; }
+.hero-content > *:nth-child(3) { animation-delay: 300ms; }
+.hero-content > *:nth-child(4) { animation-delay: 420ms; }
+.hero-content > *:nth-child(5) { animation-delay: 520ms; }
+
+.reveal-on-scroll {
+  opacity: 1;
+  transform: translateY(0);
+}
+.motion-ready .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.motion-ready .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content > *,
+  .motion-ready .reveal-on-scroll {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
