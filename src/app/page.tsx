@@ -20,7 +20,6 @@ import {
   Users,
   Zap,
 } from "lucide-react"
-import { LanguageToggle } from "@/components/LanguageToggle"
 import { DarkModeToggle } from "@/components/dark-mode-toggle"
 import { useTranslations } from "@/lib/i18n/context"
 
@@ -162,7 +161,6 @@ export default function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <LanguageToggle />
             <DarkModeToggle />
             <Link href="/login" className="hidden rounded-xl px-4 py-2.5 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 sm:inline-flex dark:text-zinc-200 dark:hover:bg-zinc-800">
               {t.nav.login}
