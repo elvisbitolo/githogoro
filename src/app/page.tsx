@@ -185,8 +185,7 @@ export default function LandingPage() {
             priority
             sizes="100vw"
             quality={90}
-            className="object-cover object-center"
-            style={{ objectPosition: "center 82%" }}
+            className="object-cover object-[58%_70%] sm:object-[center_82%]"
           />
         </div>
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,31,23,0.96)_0%,rgba(7,43,31,0.88)_48%,rgba(7,43,31,0.46)_100%)]" />
@@ -339,8 +338,8 @@ export default function LandingPage() {
 
       <footer className="border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-            <div>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-2 sm:gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <div className="col-span-2 sm:col-span-1">
               <Link href="/" className="inline-flex items-center gap-3">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-800 text-white"><MessageSquare className="h-5 w-5" /></span>
                 <span className="text-lg font-bold">{t.site.name}</span>
@@ -363,7 +362,7 @@ export default function LandingPage() {
                 <li><Link href="/data-deletion" className="text-sm text-zinc-500 hover:text-emerald-800 dark:text-zinc-400 dark:hover:text-emerald-300">Data deletion</Link></li>
               </ul>
             </div>
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <h3 className="text-sm font-bold">The Developer</h3>
               <div className="mt-4">
                 <p className="text-sm font-semibold text-zinc-900 dark:text-white">Designed &amp; Developed by</p>
@@ -378,7 +377,7 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
-          <div className="mt-10 flex flex-col gap-3 border-t border-zinc-100 pt-6 text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between dark:border-zinc-800 dark:text-zinc-500">
+          <div className="mt-10 flex flex-col items-center gap-3 border-t border-zinc-100 pt-6 text-center text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:text-left dark:border-zinc-800 dark:text-zinc-500">
             <p>© {new Date().getFullYear()} {t.site.name}. {t.landing.footer}</p>
             <p>Made for the people of Githogoro.</p>
           </div>
